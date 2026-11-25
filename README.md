@@ -46,7 +46,7 @@ Run period: January–June 2026. Winter = Jan–Mar, summer = May–Jun.
 
 - **Grand Prix season** (April–June, every pass): traffic peaks on **4 June 2026**
   (~113 estimated vessels) against a baseline of ~7 (~15.8×). The 2026 Monaco GP ran
-  4–7 June [DOĞRULA], with the F1 weekend on 5–7 June. No Sentinel-1 pass fell on
+  4–7 June, with the F1 weekend on 5–7 June. No Sentinel-1 pass fell on
   5–7 June: the peak captures yachts arriving just before the race weekend, and by
   9 June (two days after the race) the count is back to ~24. This index uses a
   simplified pipeline (fixed threshold, pixel-based estimate) and is comparable only
