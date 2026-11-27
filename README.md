@@ -18,7 +18,7 @@ without AIS data.
 - **JRC Global Surface Water**: permanent-water mask (occurrence ≥ 80%)
 
 **Orbit selection**: all 2026 descending IW scenes over the area come from a single
-relative orbit (66, 31 scenes, Jan–Jun). Using one orbit keeps the viewing geometry
+relative orbit (66, 38 scenes, Jan–Jul). Using one orbit keeps the viewing geometry
 identical across passes, so backscatter is comparable over time. From mid-April to
 mid-June 2026 Sentinel-1D repeated Sentinel-1C's track one day later, which adds the
 extra consecutive-day passes (e.g. 3 and 4 June).
@@ -42,15 +42,15 @@ land, an 80 m coastal buffer and a hand-drawn marina/breakwater exclusion zone.
 The method is adapted from the course notebooks `ee_ship_sar` and `ee_otsu`.
 
 ## Key results
-Run period: January–June 2026. Winter = Jan–Mar, summer = May–Jun.
+Run period: January–July 2026. Winter = Jan–Mar, summer = May–Jul (April is a transition month).
 
-- **Grand Prix season** (April–June, every pass): traffic peaks on **4 June 2026**
-  (~113 estimated vessels) against a baseline of ~7 (~15.8×). The 2026 Monaco GP ran
-  4–7 June, with the F1 weekend on 5–7 June. No Sentinel-1 pass fell on
-  5–7 June: the peak captures yachts arriving just before the race weekend, and by
-  9 June (two days after the race) the count is back to ~24. This index uses a
-  simplified pipeline (fixed threshold, pixel-based estimate) and is comparable only
-  within its own plot.
+- **Grand Prix season** (April–June, every pass): traffic peaks on **4 June 2026** (~113
+  estimated vessels), about 10.5× the baseline of ~11 (mean of the passes more than 10
+  days from the peak). The 2026 Monaco GP ran 4–7 June, with the F1 weekend on 5–7 June.
+  No Sentinel-1 pass fell on 5–7 June: the peak captures yachts arriving just before the
+  race weekend, and by 9 June (two days after the race) the count is back to ~24. A
+  smaller rise follows on 21 June (~48). This index uses a simplified pipeline (fixed
+  threshold, pixel-based estimate) and is comparable only within its own plot.
 
 ![Grand Prix season, April–June 2026](results/gp_season_april_june.png)
 
@@ -58,12 +58,14 @@ Run period: January–June 2026. Winter = Jan–Mar, summer = May–Jun.
 
 | Metric (mean per pass) | Winter | Summer | Ratio |
 |---|---|---|---|
-| Pixel-based estimate, Otsu | 11.0 | 96.1 | 8.7× |
-| Connected components, fixed −35 dB | 1.5 | 17.4 | 11.9× |
-| Connected components, Otsu | 6.9 | 14.9 | 2.2× |
+| Pixel-based estimate, Otsu | 11.0 | 75.3 | 6.8× |
+| Connected components, fixed −35 dB | 1.5 | 14.9 | 10.2× |
+| Connected components, Otsu | 6.9 | 12.4 | 1.8× |
 
 - **Single scene** (22 Jan vs 9 Jun 2026): fixed threshold 3 → 22 objects, Otsu 3 → 18.
   Otsu thresholds: −34.5 dB (winter) and −29.0 dB (summer).
+- **June stands out even within summer**: the pixel-based estimate averages ~137 per pass
+  in June against ~36 in May and ~53 in July.
 
 ![Monthly pixel-based vessel estimate](results/monthly_pixel_estimate.png)
 ![Monthly connected-component counts, fixed vs Otsu](results/monthly_cc_fixed_vs_otsu.png)
@@ -86,6 +88,8 @@ Run period: January–June 2026. Winter = Jan–Mar, summer = May–Jun.
 - Densely anchored yachts merge into single objects, so connected-component counts
   underestimate peak traffic.
 - Single passes vary with transit timing and sea state; monthly averages are more robust.
+- The run covers January–July. A longer run (to November) shows September as the busiest
+  month; a full-year analysis is left for future work.
 
 ## How to run
 The notebook runs in Google Colab and needs a Google Earth Engine account with a Cloud project.
