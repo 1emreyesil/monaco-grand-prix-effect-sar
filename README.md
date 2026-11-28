@@ -5,7 +5,10 @@ water masking, fixed and Otsu thresholding, object counting and monthly time ser
 
 ## Overview
 Every year the Monaco Formula 1 Grand Prix fills the waters around the principality with
-superyachts. The question behind this project: **can that surge be seen from space?**
+superyachts. The idea for this project came from a MarineTraffic video,
+[*Monaco yacht traffic surges during Grand Prix weekend*](https://www.facebook.com/MarineTraffic/videos/monaco-yacht-traffic-surges-during-grand-prix-weekendvessel-activity-around-mona/1494347062703335/).
+MarineTraffic tracks ships through their AIS transponders; the question here is whether
+the same surge can be seen without AIS: **can it be seen from space?**
 Sentinel-1 radar works through clouds and at night, so it can follow a short event pass by
 pass. The project counts vessels on every Sentinel-1 pass from April to June 2026 to catch
 the Grand Prix peak, and compares winter with summer to put it in a seasonal context, all
